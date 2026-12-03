@@ -1132,9 +1132,9 @@ and generate the reports using *PRONTO*.
 
 <br>
 
-  - Update the *PRONTO* master table metadata: `${DURABLE}/software/PRONTO/PRONTO-1.2.0/In/InPreD_PRONTO_metadata.txt`.
+  - Update the *PRONTO* master table metadata: `${DURABLE}/software/PRONTO/PRONTO-3.1.3/In/InPreD_PRONTO_metadata.txt`.
   
-  - Then verify the file `${DURABLE}/software/PRONTO/PRONTO-1.2.0/In/InPreD_PRONTO_metadata.txt.new` was correclty updated with the following points.
+  - Then verify the file `${DURABLE}/software/PRONTO/PRONTO-3.1.3/In/InPreD_PRONTO_metadata.txt.new` was correclty updated with the following points.
   
     - Add a sharp `#` in a new line right after the header.
 
@@ -1158,18 +1158,18 @@ and generate the reports using *PRONTO*.
 
 ```{bash, echo=TRUE, eval = FALSE}
 # Save a copy of the metadata file.
-cp -i ${DURABLE}/software/PRONTO/PRONTO-1.2.0/In/InPreD_PRONTO_metadata.txt ${DURABLE}/software/PRONTO/PRONTO-1.2.0/In/InPreD_PRONTO_metadata.txt.bk
+cp -i ${DURABLE}/software/PRONTO/PRONTO-3.1.3/In/InPreD_PRONTO_metadata.txt ${DURABLE}/software/PRONTO/PRONTO-3.1.3/In/InPreD_PRONTO_metadata.txt.bk
 
 # Update the PRONTO metadata master table
 python3 ${SCRIPTS_FOLDER}/update_metadata.py                                             \
   --new_meta ${DURABLE}/TSO500_pronto_metadata/PRONTO_metadata_${RUN_DATE}.txt           \
-  --master_meta ${DURABLE}/software/PRONTO/PRONTO-1.2.0/In/InPreD_PRONTO_metadata.txt.bk \
+  --master_meta ${DURABLE}/software/PRONTO/PRONTO-3.1.3/In/InPreD_PRONTO_metadata.txt.bk \
   --run_id ${RUN_ID}                                                                     \
-  --o ${DURABLE}/software/PRONTO/PRONTO-1.2.0/In/InPreD_PRONTO_metadata.txt.new ;
+  --o ${DURABLE}/software/PRONTO/PRONTO-3.1.3/In/InPreD_PRONTO_metadata.txt.new ;
 ```
 
 ```{bash, echo=TRUE, eval = FALSE}
-mv -i ${DURABLE}/software/PRONTO/PRONTO-1.2.0/In/InPreD_PRONTO_metadata.txt.new ${DURABLE}/software/PRONTO/PRONTO-1.2.0/In/InPreD_PRONTO_metadata.txt
+mv -i ${DURABLE}/software/PRONTO/PRONTO-3.1.3/In/InPreD_PRONTO_metadata.txt.new ${DURABLE}/software/PRONTO/PRONTO-3.1.3/In/InPreD_PRONTO_metadata.txt
 ```
 
 <br>
@@ -2158,9 +2158,9 @@ find any results in the `${DURABLE}/TSO500_export_for_interpretation/RECENT_RUN/
 
 You can verify in 2 places.
 
-1. In *PRONTO* *Out* folder (`${DURABLE}/software/PRONTO/PRONTO-1.2.0/Out/${RUN_ID}/`) : here you should see a folder for each sample ID.
+1. In *PRONTO* *Out* folder (`${DURABLE}/software/PRONTO/PRONTO-3.1.3/Out/${RUN_ID}/`) : here you should see a folder for each sample ID.
 
-2. In case the `${DURABLE}/software/PRONTO/PRONTO-1.2.0/Out/${RUN_ID}/` folder does not exist or is empty, the issue may come directly from the master metadata table (`${DURABLE}/software/PRONTO/PRONTO-1.2.0/In/InPreD_PRONTO_metadata.txt`). The problem may be a separator-related issue. You have to manually check that the separator bewteen columns is a tab and not single spaces.
+2. In case the `${DURABLE}/software/PRONTO/PRONTO-3.1.3/Out/${RUN_ID}/` folder does not exist or is empty, the issue may come directly from the master metadata table (`${DURABLE}/software/PRONTO/PRONTO-3.1.3/In/InPreD_PRONTO_metadata.txt`). The problem may be a separator-related issue. You have to manually check that the separator bewteen columns is a tab and not single spaces.
 
 <br>
 
@@ -2328,8 +2328,8 @@ SAMPLE_IDs=( "SAMPLE1" "SAMPLE_2" ... "SAMPLE_3" )
 3. Rename the *PRONTO out* folder for the **DNA_RUN**, in this way we keep a backup.
 
 ```{bash, echo=TRUE, eval = FALSE}
-mv ${DURABLE}/software/PRONTO/PRONTO-1.2.0/Out/DNA_RUN   \
-   ${DURABLE}/software/PRONTO/PRONTO-1.2.0/Out/DNA_RUN_1
+mv ${DURABLE}/software/PRONTO/PRONTO-3.1.3/Out/DNA_RUN   \
+   ${DURABLE}/software/PRONTO/PRONTO-3.1.3/Out/DNA_RUN_1
 ```
 
 <br>
@@ -2753,7 +2753,9 @@ apptainer build PRONTO_v3.1.3.sif docker-archive://pronto_v3.1.3.tar
   - Update the version number in `config.sh`
   - Copy the metadata file to the new PRONTO version folder 
   - Adatpt the `configure_PRONTO.ini`, edit `inpred_node` and `data_path` (you might need to edit more parameters in the future)
-  - For version 3.1.3 we also added the follow line to the `generate_report_PRONTO.sbatch` file to use the template from the folder instead of the one in the container:
+  - For version 3.1.3 we also edited the `generate_report_PRONTO.sbatch` file following the instructions on GitHub on how to run the new version of PRONTO.
+  - We also added the following line to use the template from the folder instead of the one in the container:
     ```{bash, echo=TRUE, eval = FALSE}
     -B ${PRONTO_FOLDER}/In/Template:/pronto/In/Template \
     ```
+  - Finally the section [Update PRONTO metadata master table](#update-pronto-metadata-master-table) in this README file need to be updated with the new PRONTO version number.

@@ -1747,7 +1747,7 @@ border-radius: 0px;
 <h1 class="title toc-ignore">InPreD_README</h1>
 <h4 class="author">Jaime Abraham Castro-Mondragon &amp; Jean-Marc
 Costanzi</h4>
-<h4 class="date">Last update: 2026-11-27</h4>
+<h4 class="date">Last update: 2026-12-03</h4>
 
 </div>
 
@@ -2750,9 +2750,9 @@ to proceed and generate the reports using <em>PRONTO</em>.</p>
 <p><br></p>
 <ul>
 <li><p>Update the <em>PRONTO</em> master table metadata:
-<code>${DURABLE}/software/PRONTO/PRONTO-1.2.0/In/InPreD_PRONTO_metadata.txt</code>.</p></li>
+<code>${DURABLE}/software/PRONTO/PRONTO-3.1.3/In/InPreD_PRONTO_metadata.txt</code>.</p></li>
 <li><p>Then verify the file
-<code>${DURABLE}/software/PRONTO/PRONTO-1.2.0/In/InPreD_PRONTO_metadata.txt.new</code>
+<code>${DURABLE}/software/PRONTO/PRONTO-3.1.3/In/InPreD_PRONTO_metadata.txt.new</code>
 was correclty updated with the following points.</p>
 <ul>
 <li><p>Add a sharp <code>#</code> in a new line right after the
@@ -2778,15 +2778,15 @@ master table file.</p></li>
 </ul>
 <p><br></p>
 <pre class="bash"><code># Save a copy of the metadata file.
-cp -i ${DURABLE}/software/PRONTO/PRONTO-1.2.0/In/InPreD_PRONTO_metadata.txt ${DURABLE}/software/PRONTO/PRONTO-1.2.0/In/InPreD_PRONTO_metadata.txt.bk
+cp -i ${DURABLE}/software/PRONTO/PRONTO-3.1.3/In/InPreD_PRONTO_metadata.txt ${DURABLE}/software/PRONTO/PRONTO-3.1.3/In/InPreD_PRONTO_metadata.txt.bk
 
 # Update the PRONTO metadata master table
 python3 ${SCRIPTS_FOLDER}/update_metadata.py                                             \
   --new_meta ${DURABLE}/TSO500_pronto_metadata/PRONTO_metadata_${RUN_DATE}.txt           \
-  --master_meta ${DURABLE}/software/PRONTO/PRONTO-1.2.0/In/InPreD_PRONTO_metadata.txt.bk \
+  --master_meta ${DURABLE}/software/PRONTO/PRONTO-3.1.3/In/InPreD_PRONTO_metadata.txt.bk \
   --run_id ${RUN_ID}                                                                     \
-  --o ${DURABLE}/software/PRONTO/PRONTO-1.2.0/In/InPreD_PRONTO_metadata.txt.new ;</code></pre>
-<pre class="bash"><code>mv -i ${DURABLE}/software/PRONTO/PRONTO-1.2.0/In/InPreD_PRONTO_metadata.txt.new ${DURABLE}/software/PRONTO/PRONTO-1.2.0/In/InPreD_PRONTO_metadata.txt</code></pre>
+  --o ${DURABLE}/software/PRONTO/PRONTO-3.1.3/In/InPreD_PRONTO_metadata.txt.new ;</code></pre>
+<pre class="bash"><code>mv -i ${DURABLE}/software/PRONTO/PRONTO-3.1.3/In/InPreD_PRONTO_metadata.txt.new ${DURABLE}/software/PRONTO/PRONTO-3.1.3/In/InPreD_PRONTO_metadata.txt</code></pre>
 <p><br></p>
 </div>
 <div id="generate-reports-with-pronto-03" class="section level4" number="5.7.2">
@@ -3988,13 +3988,13 @@ folder.</p>
 <p>You can verify in 2 places.</p>
 <ol style="list-style-type: decimal">
 <li><p>In <em>PRONTO</em> <em>Out</em> folder
-(<code>${DURABLE}/software/PRONTO/PRONTO-1.2.0/Out/${RUN_ID}/</code>) :
+(<code>${DURABLE}/software/PRONTO/PRONTO-3.1.3/Out/${RUN_ID}/</code>) :
 here you should see a folder for each sample ID.</p></li>
 <li><p>In case the
-<code>${DURABLE}/software/PRONTO/PRONTO-1.2.0/Out/${RUN_ID}/</code>
+<code>${DURABLE}/software/PRONTO/PRONTO-3.1.3/Out/${RUN_ID}/</code>
 folder does not exist or is empty, the issue may come directly from the
 master metadata table
-(<code>${DURABLE}/software/PRONTO/PRONTO-1.2.0/In/InPreD_PRONTO_metadata.txt</code>).
+(<code>${DURABLE}/software/PRONTO/PRONTO-3.1.3/In/InPreD_PRONTO_metadata.txt</code>).
 The problem may be a separator-related issue. You have to manually check
 that the separator bewteen columns is a tab and not single
 spaces.</p></li>
@@ -4159,8 +4159,8 @@ a previous sequencing run.</p></li>
 <li>Rename the <em>PRONTO out</em> folder for the
 <strong>DNA_RUN</strong>, in this way we keep a backup.</li>
 </ol>
-<pre class="bash"><code>mv ${DURABLE}/software/PRONTO/PRONTO-1.2.0/Out/DNA_RUN   \
-   ${DURABLE}/software/PRONTO/PRONTO-1.2.0/Out/DNA_RUN_1</code></pre>
+<pre class="bash"><code>mv ${DURABLE}/software/PRONTO/PRONTO-3.1.3/Out/DNA_RUN   \
+   ${DURABLE}/software/PRONTO/PRONTO-3.1.3/Out/DNA_RUN_1</code></pre>
 <p><br></p>
 <ol start="4" style="list-style-type: decimal">
 <li>Copy the <code>config_${RUN_ID}.sh</code> of the RNA_RUN in the
@@ -4611,7 +4611,10 @@ update the config file source and the path test folder output:</li>
 ${SCRIPTS_FOLDER}/generate_report_PRONTO_v2.sbatch</code></pre>
 <ul>
 <li><code>generate_report_PRONTO_v2.sbatch</code> : update the config
-file source (e.g.: source config_PRONTO_v2.sh ${RUN_ID}).</li>
+file source:</li>
+</ul>
+<pre class="bash"><code>source config_PRONTO_v2.sh ${RUN_ID}</code></pre>
+<ul>
 <li>Then you can run the new version of PRONTO in parralele with the old
 version for testing and validation using the following command:</li>
 </ul>
@@ -4641,10 +4644,15 @@ production:</h4>
 <li><p>Adatpt the <code>configure_PRONTO.ini</code>, edit
 <code>inpred_node</code> and <code>data_path</code> (you might need to
 edit more parameters in the future)</p></li>
-<li><p>For version 3.1.3 we also added the follow line to the
-<code>generate_report_PRONTO.sbatch</code> file to use the template from
-the folder instead of the one in the container:</p>
+<li><p>For version 3.1.3 we also edited the
+<code>generate_report_PRONTO.sbatch</code> file following the
+instructions on GitHub on how to run the new version of PRONTO.</p></li>
+<li><p>We also added the following line to use the template from the
+folder instead of the one in the container:</p>
 <pre class="bash"><code>-B ${PRONTO_FOLDER}/In/Template:/pronto/In/Template \</code></pre></li>
+<li><p>Finally the section <a href="#update-pronto-metadata-master-table">Update PRONTO metadata
+master table</a> in this README file need to be updated with the new
+PRONTO version number.</p></li>
 </ul>
 </div>
 </div>
