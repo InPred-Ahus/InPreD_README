@@ -2673,6 +2673,7 @@ the *strand2* column two tabs are present.
 <br>
 
 ### How can I automatically create this README file on the TSD for each run?
+
 - To generate this README file on the TSD for a specific run first go to the folder:
 ```{bash, echo=TRUE, eval = FALSE}
 cd  /ess/p1150/data/durable/software/Ahus_InPreD_README/
@@ -2701,8 +2702,9 @@ apptainer build PRONTO_v3.1.3.sif docker-archive://pronto_v3.1.3.tar
 **NOTE:**  The naming convention of the sif need to be respected for the sif to work.
   
 #### For testing only:
+
   - Copy the metadata file to the new PRONTO version folder 
-  - Adatpt the `configure_PRONTO.ini`, edit inpred_node and data_path (you might need to edit more parameters in the future)
+  - Adapt the `configure_PRONTO.ini`, edit inpred_node and data_path (you might need to edit more parameters in the future)
   - Find the testing scripts in the folder: <code style="white-space: normal; word-break: break-all;">`/ess/p1150/data/durable/software/Ahus_InPreD_toolkit/Test_new_PRONTO_version`</code>
     - copy `config_PRONTO_v2.sh` and `03_generate_and_archive_pronto_report_collect_data_for_export_PRONTO_v2.sh` to <code style="white-space: normal; word-break: break-all;">`/ess/p1150/data/durable/software/pipeline/v004_sequencing_at_OUS_WIP`</code>
     - copy `generate_report_PRONTO_v2.sbatch` to <code style="white-space: normal; word-break: break-all;">`/ess/p1150/data/durable/software/pipeline/v004_sequencing_at_OUS_WIP/scripts`</code>
