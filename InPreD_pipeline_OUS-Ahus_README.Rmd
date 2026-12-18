@@ -2769,7 +2769,7 @@ apptainer build PRONTO_v3.1.3.sif docker-archive://pronto_v3.1.3.tar
 
 When running the *TSO500* analysis, many *undetermined* files are generated during demultiplexing for sequencing reads whose index sequences did not match any sample listed in the *Samplesheet*.
 
-For now *LocalApp* is ran in *OUS*, here at *Ahus* we can delete those *Undetermined* files to release many *MB*s of space in *TSD*.
+For now *LocalApp* is ran in *OUS*, here at *Ahus* we can delete those *Undetermined* files to release many *GB*s of space in *TSD*.
 
 All the *Undetermined* files are located in a folder following the same structure:
 
