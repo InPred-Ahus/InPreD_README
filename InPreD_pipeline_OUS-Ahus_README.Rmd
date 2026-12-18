@@ -2784,6 +2784,6 @@ Check the size and delete
 ```{bash, echo=TRUE, eval = FALSE}
 du -h /ess/p1150/data/durable/TSO500_analyses/{RUN_ID}_TSO500_LocalApp_analysis_fromRAW/Log_Intermediates/FastqGeneration/Undetermined
 
-rm -rf /ess/p1150/data/durable/TSO500_analyses/{RUN_ID}_TSO500_LocalApp_analysis_fromRAW/Log_Intermediates/FastqGeneration/Undetermined/*
+rm -rI /ess/p1150/data/durable/TSO500_analyses/{RUN_ID}_TSO500_LocalApp_analysis_fromRAW/Log_Intermediates/FastqGeneration/Undetermined/*
 
 ```
