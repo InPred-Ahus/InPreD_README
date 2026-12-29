@@ -2695,6 +2695,21 @@ the *strand2* column two tabs are present.
 
 <br>
 
+<br>
+
+**NOTE:** In some cases one breakpoint overlaps two different genes. It is then recommended to make a plot for each gene. E.g.: in the example below, the fusion between BRCA1 and SNED1/MTERFD2 — here the downstream gene overlaps two genes, so we made a plot for each to avoid missing any information.
+
+<br>
+```{r QA_fusviz_error_figure4, echo=FALSE, results='asis'}
+insert.fig.toggle(
+  fig.id = "QA_fusviz_error_figure4",
+  button.label = "Figure 38",
+  img.src = "fig/QA_fusviz_error_figure4.png",
+  fig.width = "100%",
+  fig.cap = "UCSC genome browser results for the coordinates of the downstream breakpoint show that it overlaps two genes: SNED1 andMTERFD2."
+)
+```
+
 ### How can I automatically create this README file on the TSD for each run?
 
 - To generate this README file on the TSD for a specific run first go to the folder:
