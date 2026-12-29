@@ -954,7 +954,30 @@ cp -a config.sh ${SCRIPTS_AND_LOGS_FOLDER}/025_config.sh
 
 <br>
 
-  
+<br>
+
+### Detect cross-contamination events
+
+Running time: ~1 minute
+
+Run to following command to call the *in-house* script *croc-au-var*, this
+launches an analysis to intersect variants among the samples within a given
+sequencing run to highlight possible (cross-)contamination events.
+
+```{bash, echo=TRUE, eval = FALSE}
+bash ${DURABLE}/software/croc-au-var/run_croc-au-var.sh ${RUN_ID}
+```
+
+The results are available in the following folder:
+
+```{bash, echo=TRUE, eval = FALSE}
+ls ${DURABLE}/TSO500_postprocessing/${RUN_ID}_TSOPPI_v0.3.2_main_2022_06_07/cross-contamination_detection/VAF_0.05
+```
+
+<br>
+
+<br>
+
 ### Prepare predisposition tables
 
 <br>
