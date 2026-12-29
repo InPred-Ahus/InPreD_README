@@ -1,23 +1,22 @@
 # Container recipes: build and run the InPreD README SIF
 
 This folder holds the recipes used to build `inpred_readme.sif`, the Singularity/Apptainer
-image that renders the InPreD README html files on the offline Linux server (Singularity only,
-no Docker on the server).
+image that create the InPreD README html for each run directly on the TSD.
 
 ## Files
 
 | File | Role |
 |------|------|
-| `inpred_readme.def` | Singularity definition file. Builds the SIF directly, on a Linux machine **with internet access**. Copies `run.sh` in via `%files` and delegates `%runscript` to it. |
-| `Dockerfile` | Docker equivalent of the def file. Used on macOS (Docker Desktop) to produce an amd64 image tar that is then converted to SIF. COPYs `run.sh` and sets it as `ENTRYPOINT`. |
-| `run.sh` | **Single source of the runscript logic**, used by both build routes (see Notes). Edit this file to change run behavior. |
+| `inpred_readme.def` | Singularity definition file. Builds the SIF directly, on a Linux machine **with internet access**. |
+| `Dockerfile` | Docker equivalent of the def file. Used on macOS (Docker Desktop) to produce an amd64 image tar that is then converted to SIF on the TSD. |
+| `run.sh` | Runscript logic, set as the Docker `ENTRYPOINT` so it is preserved as the SIF runscript when building from a Docker image. |
 
 Run every build command below from the **repository root** (the folder containing
 `InPreD_README.Rmd`): the `COPY` / `%files` paths are relative to it.
 
 ## Build the SIF
 
-### Option 1 — macOS -> tar -> build the SIF on the server (recommended, server stays offline)
+### Option 1 — macOS -> tar -> build the SIF on the TSD
 
 On the Mac, from the repo root, with Docker Desktop running:
 
@@ -30,18 +29,15 @@ docker buildx build \
   -f container/Dockerfile .
 ```
 
-Copy `inpred_readme.tar` to the server, then on the server:
+Copy `inpred_readme.tar` to the TSD, then on the TSD:
 
 ```bash
-singularity build /data/InPreD/inpred_readme.sif docker-archive:///path/to/inpred_readme.tar
+apptainer build /data/InPreD/inpred_readme.sif docker-archive:///path/to/inpred_readme.tar
 ```
 
 - No network is needed on the server: `docker-archive` reads the local tar.
 - The SIF runscript comes from `run.sh` (Docker `ENTRYPOINT`).
-- First build takes ~20-40 min (`renv::restore`); rebuilds reuse the buildx cache.
-- The tar is ~1-2 GB: delete it once the SIF is built. Make sure the server has enough free
-  space in `TMPDIR` (the image is unpacked there during the build), and remove the old `.sif`
-  first (or add `--force`) when rebuilding.
+
 
 ### Option 2 — build directly from the def file (Linux with internet only)
 
@@ -52,7 +48,7 @@ singularity build inpred_readme.sif container/inpred_readme.def
 This pulls `rocker/verse:4.5.0` from Docker Hub, so it requires internet: not possible on the
 offline server, and Singularity does not run natively on macOS.
 
-## Run the SIF on the server
+## Run the SIF on the TSD
 
 ```bash
 # Run from the folder containing the .sif; bind the folder holding the repo files to /app
@@ -60,7 +56,7 @@ singularity run --bind /path/to/InPreD_README:/app inpred_readme.sif InPreD_READ
 singularity run --bind /path/to/InPreD_README:/app inpred_readme.sif InPreD_pipeline_OUS-Ahus_README.Rmd 250606_AAAAAAAA_BBBB_CCCCCCCCCC
 ```
 
-Example as used on the server (repo downloaded as a zip next to the `.sif`):
+Example as used on the TSD (repo downloaded as a zip next to the `.sif`):
 
 ```bash
 singularity run --bind $(pwd)/InPreD_README-main:/app inpred_readme.sif InPreD_pipeline_OUS-Ahus_README.Rmd 250606_AAAAAAA_BBBB_CCCCCCCCCC
@@ -77,7 +73,6 @@ singularity run --bind $(pwd)/InPreD_README-main:/app inpred_readme.sif InPreD_p
 
 ## Notes
 
-- Built artifacts are not committed: `*.sif` and `*.tar` are listed in `.gitignore`.
 - Option 1 and Option 2 give equivalent SIFs (same content, not byte-identical files).
   `run.sh` holds the runscript logic and is required by both options: the def copies and
   execs it, the Dockerfile COPYs it as `ENTRYPOINT` — so edit `run.sh` only.
