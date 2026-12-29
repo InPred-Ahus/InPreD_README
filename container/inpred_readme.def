@@ -1,0 +1,37 @@
+Bootstrap: docker
+From: rocker/verse:4.5.0
+
+%files
+    ./container/run.sh /opt/run.sh
+    ./InPreD_README.Rmd /app/InPreD_README.Rmd
+    ./InPreD_pipeline_OUS-Ahus_README.Rmd /app/InPreD_pipeline_OUS-Ahus_README.Rmd
+    ./renv.lock /app/renv.lock
+    ./templates /app/templates
+    ./checklist /app/checklist
+    ./fig /app/fig
+    ./fig_v2 /app/fig_v2
+
+%post
+    set -ex
+    apt-get update && apt-get install -y --no-install-recommends \
+        libcurl4-openssl-dev \
+        libssl-dev \
+        libxml2-dev \
+        libfontconfig1-dev \
+        libharfbuzz-dev \
+        libfribidi-dev \
+        && rm -rf /var/lib/apt/lists/*
+    # Install renv and restore all packages from lockfile
+    Rscript -e "install.packages('renv', repos='https://cloud.r-project.org')"
+    cd /app && Rscript -e "renv::restore(lockfile='/app/renv.lock', library='/usr/local/lib/R/library', prompt=FALSE)"
+    # Make the runscript executable (run.sh is the single source, copied via %files)
+    chmod +x /opt/run.sh
+
+%environment
+    export PATH="/usr/local/bin:$PATH"
+
+%runscript
+    # Runscript logic lives in container/run.sh (single source for both build routes).
+    # Usage: singularity run --bind <repo_folder>:/app inpred_readme.sif <Rmd_file> RUN_ID
+    # Example: singularity run --bind $(pwd)/InPreD_README-main:/app inpred_readme.sif InPreD_pipeline_OUS-Ahus_README.Rmd 250606_AAAAAAAA_BBBB_CCCCCCCCCC
+    exec /opt/run.sh "$@"

@@ -5,6 +5,7 @@
 *.Rproj
 
 *.sif
+*.tar
 
 .DS_Store
 

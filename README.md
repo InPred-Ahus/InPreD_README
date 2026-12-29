@@ -110,6 +110,29 @@ The interactive README file can be created in two ways:
 
 &nbsp;
 
+## Generate the README on the TSD (offline, using Singularity/Apptainer)
+
+### 1. Access the container
+
+ The `inpred_readme.sif` container must be available on the TSD; for instructions on how to create or update it, see the [container README](container/README.md).
+
+### 2. Create the README file on the TSD for each run:
+
+- To generate this README file on the TSD for a specific run first go to the folder:
+```{bash, echo=TRUE, eval = FALSE}
+cd  /ess/p1150/data/durable/software/Ahus_InPreD_README/
+```
+- Then start the singularity container that generate the README file by running the following command, where you have to replace the RUN_ID e.g.: `${RUN_ID}` by the correct run ID. 
+```{bash, echo=TRUE, eval = FALSE}
+singularity run --bind $(pwd)/InPreD_README-main:/app inpred_readme.sif InPreD_pipeline_OUS-Ahus_README.Rmd ${RUN_ID}
+```
+- The new README file will be generated in: <code style="white-space: normal; word-break: break-all;">`/ess/p1150/data/durable/software/Ahus_InPreD_README/InPreD_README-main`</code>
+
+**NOTE:**  If the Ahus_README github repository has been updated and a new version of the README is availiable you can upload the new version of the file to the TSD and move it to <code style="white-space: normal; word-break: break-all;">`/ess/p1150/data/durable/software/Ahus_InPreD_README/`</code>  
+
+
+
+
 ## Contributors
 
 &nbsp;
